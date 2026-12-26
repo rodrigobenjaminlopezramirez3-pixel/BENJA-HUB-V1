@@ -1,0 +1,117 @@
+BENJA HUB V1 — starter para TU PROPIO JUEGO de Roblox
+KEY de prueba: benja8
+
+IMPORTANTE
+- Este paquete es para Roblox Studio y una experiencia que tú controles.
+- No es un script para Delta ni para modificar juegos ajenos.
+- Desde Android puedes guardar/leer el archivo, pero Roblox Studio se ejecuta en PC.
+- La KEY escrita en un LocalScript es solo una pantalla de acceso; no es seguridad real.
+
+============================================================
+1) LocalScript — coloca este código en StarterPlayer > StarterPlayerScripts
+============================================================
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local player = Players.LocalPlayer
+
+local KEY = "benja8"
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "BenjaHub"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(280, 230)
+frame.Position = UDim2.new(0.5, -140, 0.5, -115)
+frame.BackgroundColor3 = Color3.fromRGB(18, 22, 32)
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 42)
+title.BackgroundColor3 = Color3.fromRGB(0, 115, 230)
+title.Text = "BENJA HUB"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBold
+title.Parent = frame
+
+local keyBox = Instance.new("TextBox")
+keyBox.Size = UDim2.new(1, -32, 0, 38)
+keyBox.Position = UDim2.fromOffset(16, 58)
+keyBox.PlaceholderText = "Escribe la KEY"
+keyBox.Text = ""
+keyBox.ClearTextOnFocus = false
+keyBox.TextScaled = true
+keyBox.Parent = frame
+
+local enter = Instance.new("TextButton")
+enter.Size = UDim2.new(1, -32, 0, 38)
+enter.Position = UDim2.fromOffset(16, 104)
+enter.Text = "ENTRAR"
+enter.TextScaled = true
+enter.Parent = frame
+
+local message = Instance.new("TextLabel")
+message.Size = UDim2.new(1, -32, 0, 28)
+message.Position = UDim2.fromOffset(16, 148)
+message.BackgroundTransparency = 1
+message.TextColor3 = Color3.new(1, 1, 1)
+message.TextScaled = true
+message.Text = "Introduce tu clave"
+message.Parent = frame
+
+local fpsLabel = Instance.new("TextLabel")
+fpsLabel.Size = UDim2.new(1, -32, 0, 28)
+fpsLabel.Position = UDim2.fromOffset(16, 188)
+fpsLabel.BackgroundTransparency = 1
+fpsLabel.TextColor3 = Color3.fromRGB(120, 220, 255)
+fpsLabel.TextScaled = true
+fpsLabel.Text = "FPS: --"
+fpsLabel.Visible = false
+fpsLabel.Parent = frame
+
+local unlocked = false
+local frames = 0
+local elapsed = 0
+
+RunService.RenderStepped:Connect(function(dt)
+    frames += 1
+    elapsed += dt
+    if elapsed >= 1 then
+        fpsLabel.Text = "FPS: " .. tostring(math.floor(frames / elapsed))
+        frames = 0
+        elapsed = 0
+    end
+end)
+
+enter.MouseButton1Click:Connect(function()
+    if keyBox.Text == KEY then
+        unlocked = true
+        message.Text = "¡Acceso concedido!"
+        fpsLabel.Visible = true
+        keyBox.Visible = false
+        enter.Visible = false
+    else
+        message.Text = "KEY incorrecta"
+    end
+end)
+
+============================================================
+2) Qué incluye esta primera versión
+============================================================
+- Pantalla de acceso con la KEY benja8.
+- Contador de FPS visible después de entrar.
+- Interfaz sencilla azul y negra.
+
+Todavía NO incluye dinero infinito, pases ni velocidad de vehículos.
+Esas funciones deben programarse en el servidor de TU experiencia para que
+sean válidas y no puedan falsificarse desde el cliente.
+
+Si quieres añadir dinero de prueba, crea primero una economía de prueba en
+tu propio juego y valida los cambios desde ServerScriptService.
